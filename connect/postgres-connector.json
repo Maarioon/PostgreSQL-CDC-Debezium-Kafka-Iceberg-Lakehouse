@@ -1,0 +1,19 @@
+{
+  "name": "postgres-cdc-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "tasks.max": "1",
+    "plugin.name": "pgoutput",
+    "publication.autocreate.mode": "filtered",
+    "slot.name": "debezium_orders",
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "${file:/secrets/db.properties:user}",
+    "database.password": "${file:/secrets/db.properties:password}",
+    "database.dbname": "orders_db",
+    "topic.prefix": "dbserver1",
+    "table.include.list": "public.orders",
+    "snapshot.mode": "initial",
+    "tombstones.on.delete": "true"
+  }
+}
